@@ -76,3 +76,4 @@ Langues : français et anglais.
 
 - [README de profil GitHub prêt à publier](docs/GITHUB_PROFILE_README.md)
 - [Catalogue des projets](docs/PROJECTS.md)
+- [Guide de présentation des projets et des preuves à préparer](docs/PROJECT_PRESENTATION_GUIDE.md)
