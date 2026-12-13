@@ -174,44 +174,6 @@ export function normalizePortfolioData(value: unknown): PortfolioData {
 // Enrichissement éditorial aligné sur le CV : positionnement, leadership,
 // ordre des projets phares et compétences réelles.
 
-// Certificats vérifiés dans ses dossiers, ajoutés s'ils ne sont pas encore
-// dans l'administration. Les plus forts sont marqués « à la une ».
-const CURATED_CERTIFICATES: Array<Partial<PortfolioCertificate> & { title: string; issuer: string }> = [
-  { title: "Introduction à l'IoT et à la transformation digitale", issuer: 'Cisco Networking Academy', date: '2026-06', domain: 'Transformation digitale', featured: true, skills: 'IoT, transformation digitale' },
-  { title: 'Gestion de projet Agile', issuer: 'HP LIFE', date: '2026-06', domain: 'Gestion de projet', featured: true, skills: 'MVP, Scrum, Kanban' },
-  { title: "L'IA pour les professionnels", issuer: 'HP LIFE', domain: 'Intelligence artificielle', featured: true },
-  { title: 'Excel Fundamentals for Data Analysis', issuer: 'Macquarie University · Coursera', date: '2025-03', domain: 'Data', featured: true, skills: 'Excel, analyse de données' },
-  { title: 'JA Digital Entrepreneurship Education Program', issuer: 'JA Africa', date: '2025-12', domain: 'Entrepreneuriat numérique', featured: true },
-  { title: 'Introduction to Modern AI', issuer: 'Cisco Networking Academy', domain: 'Intelligence artificielle' },
-  { title: 'Introduction to Cybersecurity', issuer: 'Cisco Networking Academy', domain: 'Cybersécurité' },
-  { title: 'Networking Basics', issuer: 'Cisco Networking Academy', domain: 'Réseaux' },
-  { title: 'Network Addressing and Basic Troubleshooting', issuer: 'Cisco Networking Academy', domain: 'Réseaux' },
-  { title: 'Introduction to Data Science', issuer: 'Cisco Networking Academy', domain: 'Data' },
-  { title: 'Digital Awareness', issuer: 'Cisco Networking Academy', domain: 'Culture numérique' },
-  { title: 'Using Computer and Mobile Devices', issuer: 'Cisco Networking Academy', domain: 'Culture numérique' },
-  { title: "L'informatique au service de mon entreprise", issuer: 'HP LIFE', domain: 'Digitalisation' },
-  { title: 'Compétences en affaires numériques', issuer: 'HP LIFE', domain: 'Digitalisation' },
-  { title: 'Build Your First React Website', issuer: 'Coursera', date: '2026-06', domain: 'Développement web', skills: 'React' },
-  { title: 'Create Your First Python Program', issuer: 'Coursera', date: '2026-06', domain: 'Développement', skills: 'Python' },
-  { title: 'Data Literacy — What is it and why does it matter?', issuer: '4EU+ Alliance · Coursera', date: '2025-02', domain: 'Data' },
-  { title: 'Creativity, Innovation and Transformation', issuer: 'Penn State University · Coursera', date: '2025-02', domain: 'Innovation' },
-  { title: 'Communication Strategies for a Virtual Age', issuer: 'University of Toronto · Coursera', date: '2025-03', domain: 'Communication' },
-  { title: 'IoT Wireless & Cloud Computing Emerging Technologies', issuer: 'Yonsei University · Coursera', date: '2025-02', domain: 'IoT & cloud' },
-];
-
-function withCuratedCertificates(certificates: PortfolioCertificate[]): PortfolioCertificate[] {
-  const known = certificates.map((item) => item.title.toLowerCase());
-  const missing = CURATED_CERTIFICATES
-    .filter((cert) => !known.some((title) => title.includes(cert.title.toLowerCase().slice(0, 18))))
-    .map((cert, index) => ({
-      id: `cert-${index}-${cert.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)}`,
-      date: '', domain: '', level: '', type: 'Certificat', skills: '',
-      verificationUrl: '', fileUrl: '', published: true, featured: false,
-      ...cert,
-    } as PortfolioCertificate));
-  return [...certificates, ...missing];
-}
-
 function enrichPortfolio(data: PortfolioData): PortfolioData {
   const profile = {
     ...data.profile,
@@ -260,7 +222,7 @@ function enrichPortfolio(data: PortfolioData): PortfolioData {
       published: true,
     });
   }
-  return { ...data, profile, projects, journey: [...extraJourney, ...data.journey], certificates: withCuratedCertificates(data.certificates) };
+  return { ...data, profile, projects, journey: [...extraJourney, ...data.journey] };
 }
 
 export async function readPortfolio(): Promise<PortfolioData> {
