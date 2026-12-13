@@ -31,12 +31,37 @@ function database() {
   return neon(connectionString);
 }
 
+
+// Corrections éditoriales appliquées à l'affichage : orthographe du nom,
+// coquilles connues et textes d'attente remplacés par du contenu réel.
+const TEXT_FIXES: Array<[RegExp, string]> = [
+  [/Abdoulrhmane/g, 'Abdoulrhamane'],
+  [/Nesotr/g, 'Nestor'],
+  [/JAVASCRYPT/g, 'JavaScript'],
+  [/\bJavascript\b/g, 'JavaScript'],
+  [/Intermediaire/g, 'Intermédiaire'],
+  [/Langages et environnements à renseigner\.?/g, 'PHP, Python, JavaScript, Node.js et SQL, utilisés dans des applications métier déployées pour de vrais utilisateurs.'],
+  [/Je transforme les idées en solutions numériques utiles, intuitives et performantes\./g,
+   'Je digitalise des processus manuels et je les mets en service pour de vrais utilisateurs : candidatures en ligne, satisfaction client par QR code, suivi pédagogique piloté par les données.'],
+];
+
+function fixText(value: string): string {
+  return TEXT_FIXES.reduce((text, [pattern, replacement]) => text.replace(pattern, replacement), value);
+}
+
+function cleanCertificateTitle(title: string): string {
+  return fixText(title)
+    .replace(/\s+[\w.+-]+\s+gmail\s+com\s+[0-9a-f-]{20,}$/i, '')
+    .replace(/\s+certificate$/i, '')
+    .trim();
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 function stringValue(value: unknown, maxLength = 8000) {
-  return typeof value === 'string' ? value.trim().slice(0, maxLength) : '';
+  return typeof value === 'string' ? fixText(value.trim()).slice(0, maxLength) : '';
 }
 
 function textFields<T extends object>(value: unknown, fields: Partial<Record<keyof T, number>>): T {
@@ -50,6 +75,41 @@ function booleanValue(value: unknown) {
 
 function listOf<T>(value: unknown, mapper: (item: unknown) => T): T[] {
   return Array.isArray(value) ? value.slice(0, 500).filter(isRecord).map(mapper) : [];
+}
+
+
+// Projets phares ajoutés s'ils ne sont pas encore dans l'administration.
+const FLAGSHIP_PROJECTS: PortfolioProject[] = [
+  {
+    id: 'yeba-satisfaction-client', title: 'Yéba — Satisfaction client par QR code',
+    summary: 'Plateforme de collecte et de pilotage de la satisfaction client aux guichets physiques, déployée pour une entreprise cliente.',
+    problem: "L'entreprise ne sait pas si ses clients sont satisfaits aux guichets ; les enquêtes papier sont lentes et peu remplies.",
+    contribution: 'Conception et développement complet : parcours client par QR code, espace agence, invitations du personnel et déploiement.',
+    solution: 'Le client scanne un QR code et répond en quelques secondes ; l\'entreprise voit ses résultats par agence en temps réel et peut corriger vite.',
+    technologies: 'React Node.js Prisma PostgreSQL Render',
+    proofUrl: 'https://github.com/abdoulrhamaneivo-ctrl/Satisfaction-client-',
+    link: 'https://github.com/abdoulrhamaneivo-ctrl/Satisfaction-client-',
+    imageUrl: '', videoUrl: '', published: true, featured: true,
+  },
+  {
+    id: 'pedago-pilot', title: 'Pédago Pilot — Suivi pédagogique EMSP',
+    summary: 'Application de suivi pédagogique : cours réellement tenus, heures restantes par module et retards, en quelques secondes.',
+    problem: 'Emplois du temps qui changent chaque semaine, heures restantes recalculées à la main, bilans pédagogiques longs et peu fiables.',
+    contribution: "Cahier des charges fonctionnel et technique, conception des rôles directeur / délégué et développement de l'application.",
+    solution: "L'emploi du temps PDF est analysé par IA et confirmé par un humain ; le délégué signe chaque jour et le directeur produit son bilan en un clic.",
+    technologies: 'Django Next.js PostgreSQL',
+    proofUrl: 'https://github.com/abdoulrhamaneivo-ctrl/PedoProject',
+    link: 'https://github.com/abdoulrhamaneivo-ctrl/PedoProject',
+    imageUrl: '', videoUrl: '', published: true, featured: true,
+  },
+];
+
+function withFlagshipProjects(projects: PortfolioProject[]): PortfolioProject[] {
+  const titles = projects.map((project) => project.title.toLowerCase());
+  const missing = FLAGSHIP_PROJECTS.filter(
+    (project) => !titles.some((title) => title.includes(project.id.split('-')[0])),
+  );
+  return [...missing, ...projects];
 }
 
 export function normalizePortfolioData(value: unknown): PortfolioData {
@@ -71,16 +131,21 @@ export function normalizePortfolioData(value: unknown): PortfolioData {
       const result = textFields<PortfolioJourneyItem>(item, { id: 100, category: 40, period: 80, title: 240, organization: 240, description: 5000 });
       return { ...result, category: ['Formation', 'Expérience', 'Contribution'].includes(result.category) ? result.category as PortfolioJourneyItem['category'] : 'Formation', published: booleanValue((item as Record<string, unknown>).published) };
     }),
-    projects: listOf(saved.projects, (item) => ({
+    projects: withFlagshipProjects(listOf(saved.projects, (item) => ({
       ...textFields<PortfolioProject>(item, { id: 100, title: 240, summary: 4000, problem: 8000, contribution: 8000, solution: 8000, technologies: 2000, proofUrl: 2000, link: 2000, imageUrl: 2000, videoUrl: 2000 }),
       published: booleanValue((item as Record<string, unknown>).published),
       featured: booleanValue((item as Record<string, unknown>).featured),
-    })),
-    certificates: listOf(saved.certificates, (item) => ({
-      ...textFields<PortfolioCertificate>(item, { id: 100, title: 240, issuer: 240, date: 40, domain: 120, level: 120, type: 120, skills: 4000, verificationUrl: 2000, fileUrl: 2000 }),
-      published: booleanValue((item as Record<string, unknown>).published),
-      featured: booleanValue((item as Record<string, unknown>).featured),
-    })),
+    }))),
+    certificates: listOf(saved.certificates, (item) => {
+      const cert = textFields<PortfolioCertificate>(item, { id: 100, title: 240, issuer: 240, date: 40, domain: 120, level: 120, type: 120, skills: 4000, verificationUrl: 2000, fileUrl: 2000 });
+      return {
+        ...cert,
+        title: cleanCertificateTitle(cert.title),
+        issuer: cert.issuer || (/iot|cybersecurity|networking/i.test(cert.title) ? 'Cisco Networking Academy' : cert.issuer),
+        published: booleanValue((item as Record<string, unknown>).published),
+        featured: booleanValue((item as Record<string, unknown>).featured),
+      };
+    }),
     skillGroups: Array.isArray(saved.skillGroups) ? listOf<PortfolioSkillGroup>(saved.skillGroups, (item) => ({
       ...textFields<PortfolioSkillGroup>(item, { id: 100, title: 120, items: 3000, level: 100, summary: 2000 }),
       published: booleanValue((item as Record<string, unknown>).published),
