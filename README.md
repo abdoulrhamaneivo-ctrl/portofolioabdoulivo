@@ -71,3 +71,8 @@ scripts/    Scripts utilitaires
 Étudiant en Digitalisation des services — EMSP  
 Langues : français et anglais.
 
+
+## Documentation complémentaire
+
+- [README de profil GitHub prêt à publier](docs/GITHUB_PROFILE_README.md)
+- [Catalogue des projets](docs/PROJECTS.md)
