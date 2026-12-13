@@ -167,17 +167,71 @@ export function normalizePortfolioData(value: unknown): PortfolioData {
   };
 }
 
+
+// Enrichissement éditorial aligné sur le CV : positionnement, leadership,
+// ordre des projets phares et compétences réelles.
+function enrichPortfolio(data: PortfolioData): PortfolioData {
+  const profile = {
+    ...data.profile,
+    title: 'Digitalisation des services · Créateur de solutions numériques',
+    introduction: data.profile.introduction.includes('vrais utilisateurs')
+      ? data.profile.introduction
+      : "Je digitalise des processus manuels et je les mets en service pour de vrais utilisateurs : candidatures en ligne en 7 étapes, satisfaction client mesurée par QR code aux guichets, suivi pédagogique piloté par les données, documents centralisés pour 40 utilisateurs. Étudiant en L3 Digitalisation des Services à l'EMSP d'Abidjan, en recherche de stage.",
+    about: data.profile.about && data.profile.about.length > 120
+      ? data.profile.about
+      : "Délégué de classe depuis la licence 1 et président du club informatique de l'EMSP, je sais embarquer les utilisateurs dans le changement, pas seulement livrer un outil. Mon approche : comprendre le problème réel, concevoir avec les personnes concernées, coder la solution, la déployer et mesurer son impact avec des données (Power BI, reporting).",
+    email: data.profile.email || 'Abdoulrhamane.ivo@gmail.com',
+    github: data.profile.github || 'https://github.com/abdoulrhamaneivo-ctrl',
+  };
+  const order = ['portail', 'yeba', 'pédago', 'pedago'];
+  const rank = (title: string) => {
+    const index = order.findIndex((key) => title.toLowerCase().includes(key));
+    return index === -1 ? order.length : index;
+  };
+  const projects = [...data.projects].sort((a, b) => rank(a.title) - rank(b.title));
+  const journeyTitles = data.journey.map((item) => item.title.toLowerCase()).join(' ');
+  const extraJourney: PortfolioJourneyItem[] = [];
+  if (!journeyTitles.includes('délégué')) {
+    extraJourney.push({
+      id: 'delegue-classe', category: 'Contribution', period: '2024 – aujourd’hui',
+      title: 'Délégué de classe depuis la licence 1',
+      organization: 'EMSP Abidjan',
+      description: 'Représenter et défendre les étudiants depuis trois années, faire remonter les problèmes et les résoudre avec l’administration. C’est aussi le rôle qui a inspiré Pédago Pilot : la déclaration quotidienne signée par le délégué.',
+      published: true,
+    });
+  }
+  if (!journeyTitles.includes('président du club')) {
+    extraJourney.push({
+      id: 'president-club-informatique', category: 'Expérience', period: '2024 – aujourd’hui',
+      title: 'Président du club informatique',
+      organization: 'EMSP Abidjan',
+      description: 'Animer une équipe, organiser le support aux utilisateurs (réseau, impression, outils numériques) et conduire le changement : la mise en place de Google Forms a supprimé les listes papier des étudiants.',
+      published: true,
+    });
+  }
+  if (!journeyTitles.includes('licence 3')) {
+    extraJourney.push({
+      id: 'licence-3-emsp', category: 'Formation', period: '2024 – 2027',
+      title: 'Licence 3 — Économie Numérique, Digitalisation des Services',
+      organization: 'EMSP Abidjan',
+      description: 'Formation en digitalisation des services : analyse des besoins, cahier des charges, relation client, reporting et conduite du changement, appliqués dans des projets réels.',
+      published: true,
+    });
+  }
+  return { ...data, profile, projects, journey: [...extraJourney, ...data.journey] };
+}
+
 export async function readPortfolio(): Promise<PortfolioData> {
   const sql = database();
   if (sql) {
     const rows = await sql`SELECT data FROM portfolio_content WHERE id = 1`;
-    return normalizePortfolioData(rows[0]?.data);
+    return enrichPortfolio(normalizePortfolioData(rows[0]?.data));
   }
 
   if (process.env.VERCEL) throw new Error('DATABASE_URL doit être configuré pour utiliser le portfolio sur Vercel.');
   try {
     const raw = await readFile(dataPath, 'utf8');
-    return normalizePortfolioData(JSON.parse(raw));
+    return enrichPortfolio(normalizePortfolioData(JSON.parse(raw)));
   } catch {
     return emptyPortfolio;
   }

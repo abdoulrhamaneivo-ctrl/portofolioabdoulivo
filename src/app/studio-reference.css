@@ -233,8 +233,8 @@ main { min-width: 0; }
 .zip-home-project-summary { display: block; color: #53595A; font-size: 12px; line-height: 1.55; }
 .zip-home-project-facts { display: grid; gap: 9px; margin-top: 14px; }
 .zip-home-project-facts > div { padding-top: 8px; border-top: 1px solid rgba(11,13,16,.1); }
-.zip-home-project-facts strong { color: #667B35; font: 500 8px var(--font-jetbrains),monospace; letter-spacing: .06em; text-transform: uppercase; }
-.zip-home-project-facts p { margin: 4px 0 0; color: #454C48; font-size: 11px; line-height: 1.55; white-space: pre-line; }
+.zip-home-project-facts strong { color: #14532d; font: 600 9px var(--font-jetbrains),monospace; letter-spacing: .06em; text-transform: uppercase; }
+.zip-home-project-facts p { margin: 4px 0 0; color: #3d4440; font-size: 12px; line-height: 1.6; white-space: pre-line; }
 .zip-home-project-links { display: flex; flex-wrap: wrap; gap: 7px 13px; margin-top: 13px; padding-top: 10px; border-top: 1px solid rgba(11,13,16,.12); }
 .zip-home-project-links a { display: inline-flex; align-items: center; gap: 5px; color: #4D6130; font-size: 9px; font-weight: 600; text-decoration: none; }
 .zip-home-project-links a:hover { color: #11151A; }

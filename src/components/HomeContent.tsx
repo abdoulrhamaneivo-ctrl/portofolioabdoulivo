@@ -85,17 +85,17 @@ export default function HomeContent({ data }: { data: PortfolioData }) {
   const featuredCertificates = useMemo(() => [...certificates].sort((a, b) => Number(b.featured) - Number(a.featured) || b.date.localeCompare(a.date)).slice(0, 3), [certificates]);
   const gallery = useMemo(() => data.gallery.filter((item) => item.published && item.imageUrl), [data.gallery]);
   const topics = useMemo(() => [
-    'DIGITALISATION', 'RÉSEAUX & ASSISTANCE', 'GESTION DE PROJET', 'OUTILS OFFICE', 'PROGRAMMATION', 'CONCEPTION NUMÉRIQUE',
+    'DIGITALISATION DES SERVICES', 'SATISFACTION CLIENT', 'POWER BI & REPORTING', 'DÉVELOPPEMENT WEB', 'CONDUITE DU CHANGEMENT', 'CRÉATEUR DE SOLUTIONS',
   ], []);
 
   return <div className="zip-home">
     <section className="zip-hero" id="accueil">
       <div className="zip-hero-copy">
-        <p className="zip-eyebrow zip-reveal"><i /> PORTFOLIO PERSONNEL <span>/</span> TRANSFORMATION DIGITALE</p>
+        <p className="zip-eyebrow zip-reveal"><i /> L3 DIGITALISATION DES SERVICES <span>/</span> EMSP ABIDJAN</p>
         <h1 className="zip-reveal">{name || 'IVO ABDOULRHAMANE NESTOR'}<em>{profile.title || 'Ingénierie & solutions numériques'}</em></h1>
         <p className="zip-hero-intro zip-reveal">{profile.introduction || 'Je développe mes compétences dans le numérique, l’assistance informatique et la gestion de projets. Ici, mon parcours et mes réalisations prennent forme.'}</p>
         <div className="zip-hero-actions zip-reveal"><Link className="zip-button zip-button-accent" href="/projects">Voir mes réalisations <ArrowRight size={16} /></Link><Link className="zip-button zip-button-outline" href="/about">Mon parcours <ArrowDownRight size={16} /></Link></div>
-        <div className="zip-hero-meta zip-reveal"><span><i /> DISPONIBLE POUR ÉCHANGER</span><span>{String(projects.length).padStart(2, '0')} PROJETS · {String(skills.length).padStart(2, '0')} DOMAINES</span></div>
+        <div className="zip-hero-meta zip-reveal"><span><i /> EN RECHERCHE DE STAGE · ABIDJAN</span><span>{String(projects.length).padStart(2, '0')} PROJETS · {String(skills.length).padStart(2, '0')} DOMAINES</span></div>
       </div>
       <HeroScene data={data} />
       <span className="zip-hero-side" aria-hidden="true">THE LIVING PORTFOLIO · {name || 'IVO'}</span>
@@ -105,12 +105,12 @@ export default function HomeContent({ data }: { data: PortfolioData }) {
 
     <section className="zip-showcase" id="projets">
       <div className="zip-container">
-        <header className="zip-section-head zip-reveal"><div><p className="zip-kicker">PROJETS <span>/</span> 01</p><h2>Des réalisations<br /><em>à voir en clair.</em></h2></div><p>Le contexte, ma contribution et les outils apparaissent directement ici, sans devoir ouvrir chaque fiche.</p><Link className="zip-text-link" href="/projects">Tous les projets <ArrowUpRight size={16} /></Link></header>
+        <header className="zip-section-head zip-reveal"><div><p className="zip-kicker">PROJETS <span>/</span> 01</p><h2>Des problèmes réels,<br /><em>des solutions en service.</em></h2></div><p>Chaque projet part d’une problématique concrète et montre l’impact de la solution pour ses utilisateurs.</p><Link className="zip-text-link" href="/projects">Tous les projets <ArrowUpRight size={16} /></Link></header>
         {projects.length ? <div className="zip-project-grid">{projects.slice(0, 3).map((project, index) => <article className="zip-project-card zip-home-project-card zip-reveal" key={project.id}>
           <ProjectMediaFrame title={project.title} imageUrl={project.imageUrl} videoUrl={project.videoUrl} index={index} />
           <div className="zip-project-copy"><p>{project.featured ? 'PROJET À LA UNE' : 'ÉTUDE DE CAS'} <span>{project.featured ? '✳' : String(index + 1).padStart(2, '0')}</span></p><h3><Link href={`/projects/${project.id}`}>{project.title}</Link></h3>
             {project.summary && <span className="zip-home-project-summary">{project.summary}</span>}
-            <div className="zip-home-project-facts">{project.problem && <div><strong>Le besoin</strong><p>{project.problem}</p></div>}{project.contribution && <div><strong>Ma contribution</strong><p>{project.contribution}</p></div>}{project.solution && <div><strong>La solution</strong><p>{project.solution}</p></div>}</div>
+            <div className="zip-home-project-facts">{project.problem && <div><strong>La problématique</strong><p>{project.problem}</p></div>}{project.contribution && <div><strong>Ma contribution</strong><p>{project.contribution}</p></div>}{project.solution && <div><strong>L’impact</strong><p>{project.solution}</p></div>}</div>
             {project.technologies && <div className="zip-project-tags">{project.technologies.split(/[,;\n]/).map((item) => item.trim()).filter(Boolean).slice(0, 6).map((item) => <span key={item}>{item}</span>)}</div>}
             <div className="zip-home-project-links"><Link href={`/projects/${project.id}`}>Étude complète <ArrowUpRight size={14} /></Link>{safeExternalUrl(project.proofUrl) && <a href={safeExternalUrl(project.proofUrl)!} target="_blank" rel="noreferrer">Preuve du travail <ExternalLink size={14} /></a>}{safeExternalUrl(project.link) && <a href={safeExternalUrl(project.link)!} target="_blank" rel="noreferrer">Voir le projet <ExternalLink size={14} /></a>}</div>
           </div>
@@ -149,7 +149,7 @@ export default function HomeContent({ data }: { data: PortfolioData }) {
 
     <section className="zip-skills" id="competences">
       <div className="zip-container">
-        <header className="zip-section-head zip-reveal"><div><p className="zip-kicker">COMPÉTENCES <span>/</span> 04</p><h2>Ce que je sais <em>faire.</em></h2></div><p>Des domaines clairement séparés. Les langages précis et les preuves pourront être complétés dans l’administration.</p></header>
+        <header className="zip-section-head zip-reveal"><div><p className="zip-kicker">COMPÉTENCES <span>/</span> 04</p><h2>Ce que je sais <em>faire.</em></h2></div><p>Digitaliser, coder, mesurer et faire adopter : les quatre gestes que je mets au service d’une entreprise.</p></header>
         <div className="zip-skill-grid">{skills.map((group, index) => <SkillTile group={group} index={index} key={group.id} />)}</div>
         {journey.length > 0 && <div className="zip-capability-strip zip-reveal"><span>PRATIQUE DOCUMENTÉE</span><p>{journey.slice(0, 2).map((item) => item.title).join(' · ')}</p><Link href="/competences">Détails <ArrowUpRight size={14} /></Link></div>}
         <Link href="/competences" className="zip-button zip-button-dark zip-skills-more">Explorer les compétences <ArrowRight size={16} /></Link>
@@ -176,7 +176,7 @@ export default function HomeContent({ data }: { data: PortfolioData }) {
     </section>
 
     <section className="zip-contact" id="contact">
-      <div className="zip-container zip-contact-inner"><div className="zip-contact-copy zip-reveal"><p className="zip-kicker">CONTACT <span>/</span> LA SUITE</p><h2>Échangeons autour<br />d’une <em>idée concrète.</em></h2><p>{profile.email ? 'Pour parler d’un projet, d’une collaboration ou d’une opportunité professionnelle.' : 'Retrouve mes coordonnées professionnelles et mes profils dans ma présentation.'}</p></div><div className="zip-contact-actions zip-reveal">{profile.email ? <a href={`mailto:${profile.email}`} className="zip-button zip-button-accent">M’écrire <ArrowUpRight size={16} /></a> : <Link href="/about#contact" className="zip-button zip-button-accent">Mes coordonnées <ArrowUpRight size={16} /></Link>}<Link href="/cv" className="zip-button zip-button-outline">Consulter mon CV <ArrowUpRight size={16} /></Link></div><span className="zip-contact-signature" aria-hidden="true">IN</span></div>
+      <div className="zip-container zip-contact-inner"><div className="zip-contact-copy zip-reveal"><p className="zip-kicker">CONTACT <span>/</span> LA SUITE</p><h2>Un stage, un projet,<br />une <em>idée concrète ?</em></h2><p>{profile.email ? 'En recherche de stage en digitalisation des services à Abidjan. Parlons de ce que je peux apporter à votre entreprise.' : 'Retrouve mes coordonnées professionnelles et mes profils dans ma présentation.'}</p></div><div className="zip-contact-actions zip-reveal">{profile.email ? <a href={`mailto:${profile.email}`} className="zip-button zip-button-accent">M’écrire <ArrowUpRight size={16} /></a> : <Link href="/about#contact" className="zip-button zip-button-accent">Mes coordonnées <ArrowUpRight size={16} /></Link>}<Link href="/cv" className="zip-button zip-button-outline">Consulter mon CV <ArrowUpRight size={16} /></Link></div><span className="zip-contact-signature" aria-hidden="true">IN</span></div>
     </section>
   </div>;
 }
