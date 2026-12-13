@@ -8,13 +8,13 @@ Ce document sert de catalogue court pour présenter les projets du compte GitHub
 **Domaine :** Éducation, pilotage pédagogique  
 **Dépôt :** https://github.com/abdoulrhamaneivo-ctrl/PedoProject
 
-Plateforme de suivi des enseignements visant à structurer l’exploitation des emplois du temps, le suivi des séances et le calcul des volumes horaires réalisés ou restants. L’assistance à l’extraction documentaire est conçue comme une aide à la saisie, avec validation humaine et règles métier contrôlées par le backend.
+Plateforme de suivi des enseignements visant à structurer l’exploitation des emplois du temps, le suivi des séances et le calcul des volumes horaires réalisés ou restants. L’assistance à l’extraction documentaire est conçue comme une aide à la saisie, avec validation humaine et règles métier contrôlées par le backend.\n**Architecture :** [voir le schéma](https://github.com/abdoulrhamaneivo-ctrl/PedoProject/blob/docs/portfolio-refresh-2026/docs/ARCHITECTURE_OVERVIEW.md)
 
 ### MON CAR
 **Domaine :** Mobilité, paiement, services scolaires  
 **Dépôt :** https://github.com/abdoulrhamaneivo-ctrl/mon-car
 
-Solution de digitalisation de la gestion du transport étudiant : dossiers, abonnements, paiements, reçus et contrôle d’accès par QR code. Le projet formalise les rôles et les règles de traçabilité des opérations.
+Solution de digitalisation de la gestion du transport étudiant : dossiers, abonnements, paiements, reçus et contrôle d’accès par QR code. Le projet formalise les rôles et les règles de traçabilité des opérations.\n**Architecture :** [voir le schéma](https://github.com/abdoulrhamaneivo-ctrl/mon-car/blob/docs/portfolio-refresh-2026/docs/ARCHITECTURE_OVERVIEW.md)
 
 ### Yéba
 **Domaine :** Expérience client, collecte de données  
@@ -38,13 +38,13 @@ Ensemble comprenant une vitrine institutionnelle et une application de parrainag
 **Domaine :** Gestion documentaire  
 **Dépôt :** https://github.com/abdoulrhamaneivo-ctrl/com.emspdocs
 
-Plateforme de dépôt, consultation et organisation de ressources documentaires avec des espaces de gestion adaptés.
+Plateforme de dépôt, consultation et organisation de ressources documentaires avec des espaces de gestion adaptés.\n**Architecture :** [voir le schéma](https://github.com/abdoulrhamaneivo-ctrl/com.emspdocs/blob/docs/portfolio-refresh-2026/docs/ARCHITECTURE_OVERVIEW.md)
 
 ### IT-CLUB EMSP
 **Domaine :** Communauté, plateforme web  
 **Dépôt :** https://github.com/abdoulrhamaneivo-ctrl/ItClubEmsp
 
-Plateforme de présentation et d’animation du club informatique : activités, cellules, événements, ressources et espaces membres.
+Plateforme de présentation et d’animation du club informatique : activités, cellules, événements, ressources et espaces membres.\n**Architecture :** [voir le schéma](https://github.com/abdoulrhamaneivo-ctrl/ItClubEmsp/blob/docs/portfolio-refresh-2026/docs/ARCHITECTURE_OVERVIEW.md)
 
 ## Applications et expériences interactives
 
