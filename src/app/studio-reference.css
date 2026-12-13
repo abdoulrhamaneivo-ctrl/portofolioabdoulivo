@@ -733,3 +733,6 @@ main { min-width: 0; }
   .portfolio-loading { display: none; }
   .portfolio-route-curtain { display: none; }
 }
+
+.certificate-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 26px 2px 4px; color: #14532d; font-size: clamp(17px, 2vw, 22px); letter-spacing: -.01em; }
+.certificate-group-head span { color: #667085; font: 500 10px var(--font-jetbrains), monospace; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
