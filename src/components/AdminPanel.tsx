@@ -270,7 +270,7 @@ export default function AdminPanel() {
     }
   }
 
-  async function importCertificateFiles(files: FileList | null) {
+  async function importCertificateFiles(files: File[]) {
     if (!files?.length || !data) return;
     const selectedFiles = Array.from(files);
     const imported: PortfolioCertificate[] = [];
@@ -476,7 +476,7 @@ export default function AdminPanel() {
 
           {section === 'certificates' && (
             <div className="max-w-5xl">
-              <div className="admin-list-heading"><SectionIntro title="Bibliothèque de certificats" description="Ajoute les cours, attestations et certifications avec leur date, organisme et lien de vérification." /><div className="admin-list-actions flex gap-2"><label className="admin-secondary cursor-pointer"><Upload size={15} />{bulkProgress || 'Importer des fichiers'}<input type="file" className="sr-only" multiple accept="application/pdf,image/png,image/jpeg,image/webp,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text,.pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.odt" disabled={busy} onChange={(e) => { const files = e.currentTarget.files; e.currentTarget.value = ''; void importCertificateFiles(files); }} /></label><button className="admin-primary" disabled={busy} onClick={() => setCertificateDraft(emptyCertificate())}><Plus size={16} />Ajouter une fiche</button></div></div>
+              <div className="admin-list-heading"><SectionIntro title="Bibliothèque de certificats" description="Ajoute les cours, attestations et certifications avec leur date, organisme et lien de vérification." /><div className="admin-list-actions flex gap-2"><label className="admin-secondary cursor-pointer"><Upload size={15} />{bulkProgress || 'Importer des fichiers'}<input type="file" className="sr-only" multiple accept="application/pdf,image/png,image/jpeg,image/webp,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text,.pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.odt" disabled={busy} onChange={(e) => { const files = Array.from(e.currentTarget.files || []); e.currentTarget.value = ''; void importCertificateFiles(files); }} /></label><button className="admin-primary" disabled={busy} onClick={() => setCertificateDraft(emptyCertificate())}><Plus size={16} />Ajouter une fiche</button></div></div>
               {certificateDraft ? (
                 <section className="admin-card mt-6">
                   <div className="admin-card-heading"><div><p className="admin-eyebrow">DOCUMENT & APPRENTISSAGE</p><h2>{data.certificates.some((item) => item.id === certificateDraft.id) ? 'Modifier le certificat' : 'Nouveau certificat'}</h2></div><button className="admin-icon-button" aria-label="Fermer" onClick={() => setCertificateDraft(null)}><X size={18} /></button></div>
