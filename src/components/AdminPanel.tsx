@@ -85,6 +85,7 @@ export default function AdminPanel() {
   const [journeyDraft, setJourneyDraft] = useState<PortfolioJourneyItem | null>(null);
   const [experimentDraft, setExperimentDraft] = useState<PortfolioExperiment | null>(null);
   const [galleryDraft, setGalleryDraft] = useState<PortfolioGalleryItem | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<{ label: string; next: PortfolioData; message: string } | null>(null);
 
   useEffect(() => {
     void checkSession();
@@ -149,6 +150,17 @@ export default function AdminPanel() {
     } finally {
       setBusy(false);
     }
+  }
+
+  function askDelete(label: string, next: PortfolioData, message: string) {
+    setPendingDelete({ label, next, message });
+  }
+
+  async function confirmDelete() {
+    if (!pendingDelete) return;
+    const { next, message } = pendingDelete;
+    setPendingDelete(null);
+    await saveData(next, message);
   }
 
   async function uploadFile(file: File, kind: 'certificate' | 'cv' | 'project' | 'profile' | 'gallery') {
@@ -364,6 +376,20 @@ export default function AdminPanel() {
         </header>
 
         <div className="admin-content">
+          {pendingDelete && (
+            <div className="admin-confirm-overlay" role="presentation" onClick={() => setPendingDelete(null)}>
+              <div className="admin-confirm-dialog" role="alertdialog" aria-modal="true" aria-label="Confirmer la suppression" onClick={(event) => event.stopPropagation()}>
+                <p className="admin-eyebrow">SUPPRESSION DÉFINITIVE</p>
+                <h2>Supprimer « {pendingDelete.label} » ?</h2>
+                <p>Cette fiche sera retirée de la base de données immédiatement. Cette action ne peut pas être annulée.</p>
+                <div className="admin-confirm-actions">
+                  <button type="button" className="admin-secondary" onClick={() => setPendingDelete(null)} disabled={busy}>Annuler</button>
+                  <button type="button" className="admin-danger" onClick={() => void confirmDelete()} disabled={busy} autoFocus>{busy ? 'Suppression…' : 'Supprimer définitivement'}</button>
+                </div>
+              </div>
+            </div>
+          )}
+
           {error && <Notice tone="error" onClose={() => setError('')}>{error}</Notice>}
           {notice && <Notice tone="success" onClose={() => setNotice('')}>{notice}</Notice>}
           {section === 'overview' && <Overview data={data} projects={projectCount} certificates={certificateCount} onSelect={setSection} />}
@@ -396,7 +422,7 @@ export default function AdminPanel() {
             <div className="max-w-5xl">
               <div className="admin-list-heading"><SectionIntro title="Domaines de compétences" description="Présente tes domaines sans exagérer ton niveau. Indique les langages exacts, les bases réseau, les outils Office et les méthodes de projet que tu maîtrises réellement." /><button className="admin-secondary" onClick={() => setData({ ...data, skillGroups: [...data.skillGroups, { id: crypto.randomUUID(), title: '', items: '', level: 'À préciser', summary: '', published: false }] })}><Plus size={16} />Ajouter un domaine</button></div>
               <div className="admin-skill-groups mt-6">{data.skillGroups.map((group, index) => <section className="admin-card" key={group.id}>
-                <div className="admin-card-heading"><div><p className="admin-eyebrow">DOMAINE / {String(index + 1).padStart(2, '0')}</p><h2>{group.title || 'Nouveau domaine'}</h2></div><button className="admin-icon-button" aria-label={`Supprimer ${group.title || 'ce domaine'}`} onClick={() => setData({ ...data, skillGroups: data.skillGroups.filter((item) => item.id !== group.id) })}><X size={18} /></button></div>
+                <div className="admin-card-heading"><div><p className="admin-eyebrow">DOMAINE / {String(index + 1).padStart(2, '0')}</p><h2>{group.title || 'Nouveau domaine'}</h2></div><button className="admin-icon-button" aria-label={`Supprimer ${group.title || 'ce domaine'}`} onClick={() => askDelete(group.title || 'ce domaine', { ...data, skillGroups: data.skillGroups.filter((item) => item.id !== group.id) }, 'Domaine de compétences supprimé.')}><X size={18} /></button></div>
                 <div className="admin-form-grid mt-5">
                   <Field label="Domaine"><input className="admin-input" value={group.title} onChange={(event) => setData({ ...data, skillGroups: data.skillGroups.map((item) => item.id === group.id ? { ...item, title: event.target.value } : item) })} placeholder="Programmation, réseaux, gestion de projet…" /></Field>
                   <Field label="Niveau affiché"><input className="admin-input" value={group.level} onChange={(event) => setData({ ...data, skillGroups: data.skillGroups.map((item) => item.id === group.id ? { ...item, level: event.target.value } : item) })} placeholder="Bases, en apprentissage, pratique documentée…" /></Field>
@@ -430,8 +456,7 @@ export default function AdminPanel() {
                   }}><Save size={16} />Enregistrer l’étape</button></div>
                 </section>
               ) : data.journey.length ? <div className="admin-entry-list mt-6">{data.journey.map((item) => <EntryRow key={item.id} title={item.title || 'Étape sans titre'} subtitle={[item.period, item.organization].filter(Boolean).join(' · ') || item.description || 'Détails à compléter'} published={item.published} tag={item.category} onEdit={() => setJourneyDraft({ ...item })} onDelete={() => {
-                if (!window.confirm(`Supprimer « ${item.title || 'cette étape'} » ?`)) return;
-                void saveData({ ...data, journey: data.journey.filter((entry) => entry.id !== item.id) }, 'Étape supprimée.');
+                askDelete(item.title || 'cette étape', { ...data, journey: data.journey.filter((entry) => entry.id !== item.id) }, 'Étape supprimée.');
               }} />)}</div> : <div className="admin-entry-list mt-6"><EmptyState icon={<Briefcase size={22} />} title="Ton parcours prendra forme ici" detail="Ajoute une formation, une expérience ou une contribution. Tu pourras la garder en brouillon avant publication." /></div>}
             </div>
           )}
@@ -468,8 +493,7 @@ export default function AdminPanel() {
                   }}><Save size={16} />Enregistrer le projet</button></div>
                 </section>
               ) : <div className="admin-entry-list mt-6">{data.projects.length ? data.projects.map((item) => <EntryRow key={item.id} title={item.title || 'Projet sans titre'} subtitle={item.summary || 'Résumé à compléter'} published={item.published} tag={item.technologies} onEdit={() => setProjectDraft({ ...item })} onDelete={() => {
-                if (!window.confirm(`Supprimer « ${item.title || 'ce projet'} » ?`)) return;
-                void saveData({ ...data, projects: data.projects.filter((project) => project.id !== item.id) }, 'Projet supprimé.');
+                askDelete(item.title || 'ce projet', { ...data, projects: data.projects.filter((project) => project.id !== item.id) }, 'Projet supprimé.');
               }} />) : <EmptyState icon={<Briefcase size={22} />} title="Aucun projet pour le moment" detail="Ajoute une réalisation, puis choisis si elle doit être visible sur ton site." />}</div>}
             </div>
           )}
@@ -501,8 +525,7 @@ export default function AdminPanel() {
                   }}><Save size={16} />Enregistrer le certificat</button></div>
                 </section>
               ) : <div className="admin-entry-list mt-6">{data.certificates.length ? data.certificates.map((item) => <EntryRow key={item.id} title={item.title || 'Certificat sans titre'} subtitle={[item.issuer, item.date].filter(Boolean).join(' · ') || 'Informations à compléter'} published={item.published} tag={item.domain} onEdit={() => setCertificateDraft({ ...item })} onDelete={() => {
-                if (!window.confirm(`Supprimer « ${item.title || 'ce certificat'} » ?`)) return;
-                void saveData({ ...data, certificates: data.certificates.filter((certificate) => certificate.id !== item.id) }, 'Certificat supprimé.');
+                askDelete(item.title || 'ce certificat', { ...data, certificates: data.certificates.filter((certificate) => certificate.id !== item.id) }, 'Certificat supprimé.');
               }} />) : <EmptyState icon={<Award size={22} />} title="Ta bibliothèque est prête" detail="Ajoute tes documents un par un. Les visiteurs pourront les rechercher et les filtrer." />}</div>}
             </div>
           )}
@@ -529,7 +552,7 @@ export default function AdminPanel() {
                     void saveData(next, 'Photo enregistrée dans la galerie.'); setGalleryDraft(null);
                   }}><Save size={16} />Enregistrer la photo</button></div>
                 </section>
-              ) : data.gallery.length ? <div className="admin-entry-list mt-6">{data.gallery.map((item) => <article className="admin-entry" key={item.id}><div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-neutral-100">{item.imageUrl && <Image src={item.imageUrl} alt="" fill sizes="80px" className="object-cover" unoptimized />}</div><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><h3 className="truncate text-sm font-semibold text-neutral-900">{item.caption || 'Photo sans légende'}</h3><span className={`admin-status ${item.published ? 'is-published' : ''}`}>{item.published ? 'Publié' : 'Brouillon'}</span></div><p className="mt-1 truncate text-xs text-neutral-500">{[item.occasion, item.date && new Date(`${item.date}T12:00:00`).toLocaleDateString('fr-FR')].filter(Boolean).join(' · ') || 'Contexte à compléter'}</p></div><button className="admin-row-action" onClick={() => setGalleryDraft({ ...item })}>Modifier</button><button className="admin-delete" onClick={() => { if (!window.confirm(`Supprimer la photo « ${item.caption || 'sans légende'} » ?`)) return; void saveData({ ...data, gallery: data.gallery.filter((entry) => entry.id !== item.id) }, 'Photo supprimée de la galerie.'); }} aria-label={`Supprimer ${item.caption}`}><X size={16} /></button></article>)}</div> : <div className="admin-entry-list mt-6"><EmptyState icon={<Images size={22} />} title="Ta galerie est prête" detail="Ajoute des photos de toi et de tes événements. Elles ne seront visibles sur le site qu’après leur publication." /></div>}
+              ) : data.gallery.length ? <div className="admin-entry-list mt-6">{data.gallery.map((item) => <article className="admin-entry" key={item.id}><div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-neutral-100">{item.imageUrl && <Image src={item.imageUrl} alt="" fill sizes="80px" className="object-cover" unoptimized />}</div><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><h3 className="truncate text-sm font-semibold text-neutral-900">{item.caption || 'Photo sans légende'}</h3><span className={`admin-status ${item.published ? 'is-published' : ''}`}>{item.published ? 'Publié' : 'Brouillon'}</span></div><p className="mt-1 truncate text-xs text-neutral-500">{[item.occasion, item.date && new Date(`${item.date}T12:00:00`).toLocaleDateString('fr-FR')].filter(Boolean).join(' · ') || 'Contexte à compléter'}</p></div><button className="admin-row-action" onClick={() => setGalleryDraft({ ...item })}>Modifier</button><button className="admin-delete" onClick={() => askDelete(item.caption || 'Photo sans légende', { ...data, gallery: data.gallery.filter((entry) => entry.id !== item.id) }, 'Photo supprimée de la galerie.')} aria-label={`Supprimer ${item.caption}`}><X size={16} /></button></article>)}</div> : <div className="admin-entry-list mt-6"><EmptyState icon={<Images size={22} />} title="Ta galerie est prête" detail="Ajoute des photos de toi et de tes événements. Elles ne seront visibles sur le site qu’après leur publication." /></div>}
             </div>
           )}
 
@@ -554,8 +577,7 @@ export default function AdminPanel() {
                   }}><Save size={16} />Enregistrer</button></div>
                 </section>
               ) : <div className="admin-entry-list mt-6">{data.experiments.length ? data.experiments.map((item) => <EntryRow key={item.id} title={item.title || 'Expérimentation sans titre'} subtitle={item.description || item.technologies || 'Détails à compléter'} published={item.published} tag={[item.category, item.status].filter(Boolean).join(' · ')} onEdit={() => setExperimentDraft({ ...item })} onDelete={() => {
-                if (!window.confirm(`Supprimer « ${item.title || 'cette expérimentation'} » ?`)) return;
-                void saveData({ ...data, experiments: data.experiments.filter((entry) => entry.id !== item.id) }, 'Expérimentation supprimée.');
+                askDelete(item.title || 'cette expérimentation', { ...data, experiments: data.experiments.filter((entry) => entry.id !== item.id) }, 'Expérimentation supprimée.');
               }} />) : <EmptyState icon={<FlaskConical size={22} />} title="Le laboratoire est prêt" detail="Ajoute une piste ou un prototype. Les essais restent distincts des projets présentés comme finalisés." />}</div>}
             </div>
           )}
