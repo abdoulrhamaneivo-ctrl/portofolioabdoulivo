@@ -12,7 +12,13 @@ export default function Navbar() {
 
   useEffect(() => setIsMenuOpen(false), [pathname]);
 
-  const isActive = (path: string) => path === '/' ? pathname === '/' : pathname.startsWith(path);
+  // Une seule entrée active à la fois ; les liens d'ancre (Contact)
+  // ne sont jamais marqués comme page courante.
+  const isActive = (path: string) => {
+    if (path.includes('#')) return false;
+    if (path === '/') return pathname === '/';
+    return pathname === path || pathname.startsWith(`${path}/`);
+  };
 
   return (
     <header className="portfolio-navbar">
@@ -38,7 +44,7 @@ export default function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              className="portfolio-nav-link"
+              className={`portfolio-nav-link${item.title === 'Contact' ? ' is-cta' : ''}`}
               aria-current={isActive(item.href) ? 'page' : undefined}
               onClick={() => setIsMenuOpen(false)}
             >

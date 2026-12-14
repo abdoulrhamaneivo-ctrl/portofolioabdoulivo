@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import type { PortfolioJourneyItem, PortfolioProject } from '@/lib/portfolio';
 import ProjectMediaFrame from '@/components/ProjectMediaFrame';
+import JourneyNext from '@/components/JourneyNext';
 
 export default function ProjectsContent({ projects, journey }: { projects: PortfolioProject[]; journey: PortfolioJourneyItem[] }) {
   const contributions = journey.filter((item) => item.published && item.category === 'Contribution');
@@ -20,5 +21,6 @@ export default function ProjectsContent({ projects, journey }: { projects: Portf
     </section>
 
     {contributions.length > 0 && <section className="zip-contributions"><div className="zip-subheading zip-reveal"><h2>Contributions documentées</h2><Link href="/about#parcours">Voir le parcours <ArrowUpRight size={15} /></Link></div><div className="zip-contribution-grid">{contributions.map((item, index) => <Link className="zip-contribution-card zip-reveal" href={`/about#experience-${item.id}`} key={item.id}><span>{String(index + 1).padStart(2, '0')} / {item.period}</span><h3>{item.title}</h3>{item.organization && <strong>{item.organization}</strong>}{item.description && <p>{item.description}</p>}<i>Lire le contexte <ArrowUpRight size={14} /></i></Link>)}</div></section>}
+    <JourneyNext step="ÉTAPE 02" title="Derrière ces projets, des compétences." text="Digitalisation, développement, pilotage par les données : les domaines que ces réalisations mettent en pratique." href="/competences" label="Découvrir mes compétences" />
   </section>;
 }

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowUpRight, Code2, Layers3, Network, PanelsTopLeft } from 'lucide-react';
 import type { PortfolioCertificate, PortfolioJourneyItem, PortfolioProject, PortfolioSkillGroup } from '@/lib/portfolio';
 import { getJourneyCapabilities } from '@/lib/competences';
+import JourneyNext from '@/components/JourneyNext';
 
 function split(value: string) {
   return Array.from(new Set(value.split(/[,;\n]/).map((item) => item.trim()).filter(Boolean)));
@@ -44,5 +45,6 @@ export default function CompetencesContent({ skillGroups, projects, certificates
     {capabilities.length > 0 && <section className="zip-skill-proof-section"><header className="zip-section-head zip-reveal"><div><p className="zip-kicker">PARCOURS <span>/</span> PREUVES LIÉES</p><h2>La pratique <em>en contexte.</em></h2></div><p>Ces capacités renvoient vers l’étape de formation, d’expérience ou de contribution qui les documente.</p></header><div className="zip-proof-grid">{capabilities.map((capability, index) => <article className="zip-proof-card zip-reveal" key={`${capability.name}-${capability.source.id}`}><span>{String(index + 1).padStart(2, '0')} / {capability.status}</span><h3>{capability.name}</h3><p>{capability.summary}</p><Link href={`/about#experience-${capability.source.id}`}>{capability.source.title}<ArrowUpRight size={14} /></Link></article>)}</div></section>}
 
     <section className="zip-skills-ledger"><div className="zip-section-head zip-reveal"><div><p className="zip-kicker">APPRENTISSAGES <span>/</span> 02</p><h2>Langages, outils & <em>méthodes.</em></h2></div><p>Les détails techniques associés aux réalisations et certificats restent liés à leurs fiches publiques.</p></div><div className="zip-ledger-grid"><Link href="/projects" className="zip-ledger-cell"><span>01 / TECHNOLOGIES DE PROJET</span><strong>{projectCount ? `${projectCount} projet${projectCount > 1 ? 's' : ''} publié${projectCount > 1 ? 's' : ''}` : 'Projets en attente de publication'}</strong><i>Voir les réalisations <ArrowUpRight size={15} /></i></Link><Link href="/certifications" className="zip-ledger-cell"><span>02 / COMPÉTENCES CERTIFIÉES</span><strong>{certificateCount ? `${certificateCount} certificat${certificateCount > 1 ? 's' : ''} publié${certificateCount > 1 ? 's' : ''}` : 'Aucun certificat publié'}</strong><i>Parcourir les certificats <ArrowUpRight size={15} /></i></Link></div></section>
+    <JourneyNext step="ÉTAPE 03" title="Ces compétences sont certifiées." text="Cisco, HP LIFE, Coursera, JA Africa : un parcours de certificats consultables, chapitre par chapitre." href="/certifications" label="Parcourir mes certifications" />
   </section>;
 }

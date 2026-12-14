@@ -3,6 +3,8 @@ import Footer from '@/components/Footer';
 import ExperimentsContent from '@/components/ExperimentsContent';
 import { portfolioCssVariables, readPortfolio } from '@/lib/portfolio';
 
+export const metadata = { title: 'Laboratoire — Ivo Abdoulrhamane Nestor', robots: { index: false } };
+
 export const dynamic = 'force-dynamic';
 
 export default async function ExperimentsPage() {

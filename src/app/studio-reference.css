@@ -789,3 +789,29 @@ main { min-width: 0; }
   .cert-journey-search { margin-left: 0; width: 100%; }
   .cert-journey-search input { width: 100%; }
 }
+
+/* Parcours visiteur cohérent : visite guidée, suite d'étape, pied de page */
+.portfolio-nav-link.is-cta { color: var(--zip-black); background: var(--zip-accent); font-weight: 600; }
+.portfolio-nav-link.is-cta:hover { background: var(--zip-ivory); }
+.portfolio-footer-inner { flex-wrap: wrap; }
+.portfolio-footer-nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.portfolio-footer-nav a { color: #D8D9D5; font-size: 12px; text-decoration: none; }
+.portfolio-footer-nav a:hover { color: var(--zip-accent); }
+.zip-visit-guide { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding-top: 26px; padding-bottom: 6px; }
+.zip-visit-guide-label { font: 600 10px var(--font-jetbrains), monospace; letter-spacing: .12em; color: var(--zip-muted, #5E625E); }
+.zip-visit-guide ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.zip-visit-guide a { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 13px; border: 1px solid var(--zip-line-light, rgba(11,13,16,.16)); border-radius: 999px; color: inherit; font-size: 12.5px; font-weight: 600; text-decoration: none; transition: background .2s, border-color .2s, transform .2s; }
+.zip-visit-guide a b { font: 600 10px var(--font-jetbrains), monospace; opacity: .55; }
+.zip-visit-guide a:hover { background: var(--zip-accent); border-color: var(--zip-accent); transform: translateY(-1px); }
+.zip-journey-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 34px; margin-top: 72px; padding: clamp(26px, 4vw, 42px); border-radius: 24px; background: var(--zip-black); color: var(--zip-ivory); }
+.zip-journey-next-copy { max-width: 560px; }
+.zip-journey-next-copy h2 { margin: 10px 0 8px; font: 800 clamp(26px, 3.6vw, 40px)/1.05 var(--font-bricolage), sans-serif; letter-spacing: -.04em; }
+.zip-journey-next-copy p:last-child { margin: 0; color: #C9CCD2; font-size: 14px; line-height: 1.6; }
+.zip-journey-next-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.zip-journey-next .zip-kicker { color: var(--zip-accent); }
+@media (max-width: 720px) {
+  .zip-journey-next { margin-top: 48px; }
+  .zip-journey-next-actions, .zip-journey-next-actions .zip-button { width: 100%; justify-content: center; }
+  .zip-visit-guide { padding-top: 18px; }
+  .portfolio-footer-nav { order: 2; width: 100%; }
+}

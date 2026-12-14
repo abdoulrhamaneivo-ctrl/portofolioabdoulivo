@@ -2,6 +2,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PostsContent from "@/components/PostsContent";
 
+export const metadata = { title: 'Articles — Ivo Abdoulrhamane Nestor', robots: { index: false } };
+
 export default function Posts() {
   return (
     <main className="min-h-screen flex flex-col">

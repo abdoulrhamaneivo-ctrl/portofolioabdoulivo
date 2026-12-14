@@ -3,6 +3,8 @@ import Footer from '@/components/Footer';
 import ProjectsContent from '@/components/ProjectsContent';
 import { portfolioCssVariables, readPortfolio } from '@/lib/portfolio';
 
+export const metadata = { title: 'Projets — Ivo Abdoulrhamane Nestor', description: 'Études de cas : problématique, contribution et impact de chaque réalisation.' };
+
 export const dynamic = 'force-dynamic';
 
 export default async function Projects() {

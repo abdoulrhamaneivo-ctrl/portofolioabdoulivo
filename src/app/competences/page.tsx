@@ -3,6 +3,8 @@ import Footer from '@/components/Footer';
 import CompetencesContent from '@/components/CompetencesContent';
 import { portfolioCssVariables, readPortfolio } from '@/lib/portfolio';
 
+export const metadata = { title: 'Compétences — Ivo Abdoulrhamane Nestor', description: 'Digitalisation de services, développement web, pilotage & data, réseaux, IA et leadership.' };
+
 export const dynamic = 'force-dynamic';
 
 export default async function CompetencesPage() {

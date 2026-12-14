@@ -134,9 +134,9 @@ export default function CertificationsContent({ certificates }: { certificates: 
 
     <footer className="cert-journey-end">
       <h2>Et ce n’est que la partie visible.</h2>
-      <p>Une quarantaine de certificats de cours supplémentaires (MTN Skills Challenge, Google, Microsoft 365) sont conservés comme preuves et disponibles sur demande. Le meilleur résumé reste mes projets : des solutions en service, pour de vrais utilisateurs.</p>
+      <p>Chaque certificat ci-dessus est consultable en PDF. L’étape suivante : découvrir le profil derrière ces preuves, puis le résumé en un document.</p>
       <div className="cert-journey-end-actions">
-        <a href="/projects">Voir mes projets <ArrowUpRight size={15} /></a>
+        <a href="/about">Découvrir mon profil <ArrowUpRight size={15} /></a>
         <a href="/cv">Consulter mon CV <ArrowUpRight size={15} /></a>
       </div>
     </footer>

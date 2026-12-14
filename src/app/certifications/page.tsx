@@ -3,6 +3,8 @@ import Footer from '@/components/Footer';
 import CertificationsContent from '@/components/CertificationsContent';
 import { portfolioCssVariables, readPortfolio } from '@/lib/portfolio';
 
+export const metadata = { title: 'Certifications — Ivo Abdoulrhamane Nestor', description: 'Certificats Cisco, HP LIFE, Coursera et JA Africa, consultables en PDF.' };
+
 export const dynamic = 'force-dynamic';
 
 export default async function CertificationsPage() {

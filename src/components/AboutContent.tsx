@@ -5,6 +5,7 @@ import type { PortfolioData } from '@/lib/portfolio';
 import { safeExternalUrl } from '@/lib/urls';
 import JourneyTimeline from '@/components/JourneyTimeline';
 import MomentsGallery from '@/components/MomentsGallery';
+import JourneyNext from '@/components/JourneyNext';
 
 function sortJourney(items: PortfolioData['journey']) {
   return [...items].filter((item) => item.published).sort((a, b) => {
@@ -35,7 +36,9 @@ export default function AboutContent({ data }: { data: PortfolioData }) {
       {journey.length ? <JourneyTimeline items={journey} variant="full" /> : <div className="zip-empty-inline"><span className="zip-empty-mark">01</span><div><h3>Le parcours détaillé apparaîtra ici.</h3><p>Les étapes publiées depuis l’administration s’afficheront dans cette chronologie.</p></div></div>}
     </section>
 
-    <section className="zip-about-contact" id="contact"><div className="zip-about-contact-copy zip-reveal"><p className="zip-kicker">RESTONS EN CONTACT</p><h2>À propos d’un projet,<br /><em>parlons-en.</em></h2><p>Une opportunité, une collaboration ou une question sur mon parcours.</p></div><div className="zip-about-contact-links zip-reveal">
+    <JourneyNext step="ÉTAPE 05" title="Le résumé, en un document." text="Mon CV rassemble projets, compétences et certifications sur une page, prêt à être partagé." href="/cv" label="Consulter mon CV" />
+
+    <section className="zip-about-contact" id="contact"><div className="zip-about-contact-copy zip-reveal"><p className="zip-kicker">RESTONS EN CONTACT</p><h2>Un stage, un projet,<br /><em>parlons-en.</em></h2><p>En recherche de stage en digitalisation des services à Abidjan. Une opportunité, une collaboration ou une question sur mon parcours : écrivez-moi.</p></div><div className="zip-about-contact-links zip-reveal">
       {profile.email && <a href={`mailto:${profile.email}`}><Mail size={16} /><span><small>E-MAIL</small><strong>{profile.email}</strong></span><ArrowUpRight size={16} /></a>}
       {linkedin && <a href={linkedin} target="_blank" rel="noreferrer"><span className="zip-social-mark">in</span><span><small>LINKEDIN</small><strong>Voir mon profil</strong></span><ArrowUpRight size={16} /></a>}
       {github && <a href={github} target="_blank" rel="noreferrer"><span className="zip-social-mark">GH</span><span><small>GITHUB</small><strong>Voir mes réalisations</strong></span><ArrowUpRight size={16} /></a>}

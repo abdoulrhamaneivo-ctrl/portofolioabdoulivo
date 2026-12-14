@@ -94,7 +94,7 @@ export default function HomeContent({ data }: { data: PortfolioData }) {
         <p className="zip-eyebrow zip-reveal"><i /> L3 DIGITALISATION DES SERVICES <span>/</span> EMSP ABIDJAN</p>
         <h1 className="zip-reveal">{name || 'IVO ABDOULRHAMANE NESTOR'}<em>{profile.title || 'Ingénierie & solutions numériques'}</em></h1>
         <p className="zip-hero-intro zip-reveal">{profile.introduction || 'Je développe mes compétences dans le numérique, l’assistance informatique et la gestion de projets. Ici, mon parcours et mes réalisations prennent forme.'}</p>
-        <div className="zip-hero-actions zip-reveal"><Link className="zip-button zip-button-accent" href="/projects">Voir mes réalisations <ArrowRight size={16} /></Link><Link className="zip-button zip-button-outline" href="/about">Mon parcours <ArrowDownRight size={16} /></Link></div>
+        <div className="zip-hero-actions zip-reveal"><Link className="zip-button zip-button-accent" href="/projects">Voir mes réalisations <ArrowRight size={16} /></Link><Link className="zip-button zip-button-outline" href="/about">Découvrir mon profil <ArrowDownRight size={16} /></Link></div>
         <div className="zip-hero-meta zip-reveal"><span><i /> EN RECHERCHE DE STAGE · ABIDJAN</span><span>{String(projects.length).padStart(2, '0')} PROJETS · {String(skills.length).padStart(2, '0')} DOMAINES</span></div>
       </div>
       <HeroScene data={data} />
@@ -102,6 +102,18 @@ export default function HomeContent({ data }: { data: PortfolioData }) {
     </section>
 
     <div className="zip-ribbon" aria-hidden="true"><div className="zip-ribbon-track">{[...topics, ...topics].map((topic, index) => <span key={`${topic}-${index}`}>{topic}<i>✳</i></span>)}</div></div>
+
+    <nav className="zip-visit-guide zip-container zip-reveal" aria-label="Parcours de visite guidé">
+      <span className="zip-visit-guide-label">VISITE GUIDÉE</span>
+      <ol>
+        <li><Link href="/projects"><b>01</b> Projets</Link></li>
+        <li><Link href="/competences"><b>02</b> Compétences</Link></li>
+        <li><Link href="/certifications"><b>03</b> Certifications</Link></li>
+        <li><Link href="/about"><b>04</b> Profil</Link></li>
+        <li><Link href="/cv"><b>05</b> CV</Link></li>
+        <li><Link href="/about#contact"><b>06</b> Contact</Link></li>
+      </ol>
+    </nav>
 
     <section className="zip-showcase" id="projets">
       <div className="zip-container">
@@ -118,9 +130,18 @@ export default function HomeContent({ data }: { data: PortfolioData }) {
       </div>
     </section>
 
+    <section className="zip-skills" id="competences">
+      <div className="zip-container">
+        <header className="zip-section-head zip-reveal"><div><p className="zip-kicker">COMPÉTENCES <span>/</span> 02</p><h2>Ce que je sais <em>faire.</em></h2></div><p>Digitaliser, coder, mesurer, sécuriser et faire adopter : les domaines que je mets au service d’une entreprise.</p></header>
+        <div className="zip-skill-grid">{skills.map((group, index) => <SkillTile group={group} index={index} key={group.id} />)}</div>
+        {journey.length > 0 && <div className="zip-capability-strip zip-reveal"><span>PRATIQUE DOCUMENTÉE</span><p>{journey.slice(0, 2).map((item) => item.title).join(' · ')}</p><Link href="/competences">Détails <ArrowUpRight size={14} /></Link></div>}
+        <Link href="/competences" className="zip-button zip-button-dark zip-skills-more">Explorer les compétences <ArrowRight size={16} /></Link>
+      </div>
+    </section>
+
     <section className="zip-cert-showcase" id="certifications">
       <div className="zip-container">
-        <header className="zip-section-head zip-reveal"><div><p className="zip-kicker">CERTIFICATIONS <span>/</span> 02</p><h2>Les preuves de mon<br /><em>apprentissage.</em></h2></div><p>Organisme, date, compétences et document consultable sont affichés sur la page, pas cachés dans une fiche à ouvrir.</p><Link className="zip-text-link" href="/certifications">Toute la bibliothèque <ArrowUpRight size={16} /></Link></header>
+        <header className="zip-section-head zip-reveal"><div><p className="zip-kicker">CERTIFICATIONS <span>/</span> 03</p><h2>Les preuves de mon<br /><em>apprentissage.</em></h2></div><p>Organisme, date, compétences et document consultable sont affichés sur la page, pas cachés dans une fiche à ouvrir.</p><Link className="zip-text-link" href="/certifications">Parcourir les {certificates.length} certificats <ArrowUpRight size={16} /></Link></header>
         {featuredCertificates.length ? <div className="zip-cert-grid">{featuredCertificates.map((certificate: PortfolioCertificate, index) => {
           const verification = safeExternalUrl(certificate.verificationUrl);
           return <article className="zip-cert-card zip-reveal" key={certificate.id} style={{ '--delay': `${index * 70}ms` } as CSSProperties}>
@@ -136,7 +157,7 @@ export default function HomeContent({ data }: { data: PortfolioData }) {
     {gallery.length > 0 && <MomentsGallery items={gallery.slice(0, 6)} />}
 
     <section className="zip-approach zip-container" id="demarche">
-      <header className="zip-section-head zip-reveal"><div><p className="zip-kicker">MA DÉMARCHE <span>/</span> 03</p><h2>Du besoin à la <em>solution.</em></h2></div><p>Une approche concrète : comprendre le contexte, structurer les besoins, construire avec méthode et apprendre du résultat.</p></header>
+      <header className="zip-section-head zip-reveal"><div><p className="zip-kicker">MA DÉMARCHE <span>/</span> 04</p><h2>Du besoin à la <em>solution.</em></h2></div><p>Une approche concrète : comprendre le contexte, structurer les besoins, construire avec méthode et apprendre du résultat.</p></header>
       <div className="zip-approach-grid">
         {[
           ['01', 'Comprendre', 'Identifier le besoin, les personnes concernées et le résultat attendu.'],
@@ -144,15 +165,6 @@ export default function HomeContent({ data }: { data: PortfolioData }) {
           ['03', 'Construire', 'Choisir les outils adaptés et avancer par étapes lisibles.'],
           ['04', 'Évaluer', 'Vérifier ce qui fonctionne et documenter ce qui reste à améliorer.'],
         ].map(([index, title, copy]) => <article className="zip-approach-card zip-reveal" key={index}><span>{index} <i className="zip-line" /></span><h3>{title}</h3><p>{copy}</p></article>)}
-      </div>
-    </section>
-
-    <section className="zip-skills" id="competences">
-      <div className="zip-container">
-        <header className="zip-section-head zip-reveal"><div><p className="zip-kicker">COMPÉTENCES <span>/</span> 04</p><h2>Ce que je sais <em>faire.</em></h2></div><p>Digitaliser, coder, mesurer et faire adopter : les quatre gestes que je mets au service d’une entreprise.</p></header>
-        <div className="zip-skill-grid">{skills.map((group, index) => <SkillTile group={group} index={index} key={group.id} />)}</div>
-        {journey.length > 0 && <div className="zip-capability-strip zip-reveal"><span>PRATIQUE DOCUMENTÉE</span><p>{journey.slice(0, 2).map((item) => item.title).join(' · ')}</p><Link href="/competences">Détails <ArrowUpRight size={14} /></Link></div>}
-        <Link href="/competences" className="zip-button zip-button-dark zip-skills-more">Explorer les compétences <ArrowRight size={16} /></Link>
       </div>
     </section>
 
@@ -164,13 +176,13 @@ export default function HomeContent({ data }: { data: PortfolioData }) {
     </section>
 
     <section className="zip-explore zip-container" aria-labelledby="zip-explore-title">
-      <header className="zip-section-head zip-reveal"><div><p className="zip-kicker">POURSUIVRE L’EXPLORATION <span>/</span> 06</p><h2 id="zip-explore-title">Un profil, plusieurs <em>facettes.</em></h2></div><p>Chaque espace apporte un autre angle sur mon travail et mon apprentissage.</p></header>
+      <header className="zip-section-head zip-reveal"><div><p className="zip-kicker">POURSUIVRE L’EXPLORATION <span>/</span> 06</p><h2 id="zip-explore-title">Un profil, plusieurs <em>facettes.</em></h2></div><p>Suivez le fil : projets, compétences, certifications, profil, puis contact. Chaque étape prépare la suivante.</p></header>
       <div className="zip-explore-grid">
         {[
-          { label: 'Profil', href: '/about', count: '01', detail: profile.about ? 'Mon histoire et mes objectifs' : 'Présentation et objectifs' },
-          { label: 'Certifications', href: '/certifications', count: String(certificates.length).padStart(2, '0'), detail: 'Formations et preuves' },
-          { label: 'Laboratoire', href: '/experiments', count: String(data.experiments.filter((item) => item.published).length).padStart(2, '0'), detail: 'Essais et prototypes' },
-          { label: 'CV consultable', href: '/cv', count: data.cv.fileUrl ? 'PDF' : '↗', detail: data.cv.fileUrl ? 'Lire ou télécharger' : 'Consulter le document' },
+          { label: 'Projets', href: '/projects', count: String(projects.length).padStart(2, '0'), detail: 'Études de cas et impact' },
+          { label: 'Compétences', href: '/competences', count: String(skills.length).padStart(2, '0'), detail: 'Domaines et niveaux' },
+          { label: 'Certifications', href: '/certifications', count: String(certificates.length).padStart(2, '0'), detail: 'Preuves consultables' },
+          { label: 'Profil & CV', href: '/about', count: '↗', detail: 'Parcours, puis le document' },
         ].map((tile) => <Link href={tile.href} className="zip-explore-tile zip-reveal" key={tile.href}><span>{tile.count}</span><div><h3>{tile.label}</h3><p>{tile.detail}</p></div><ArrowUpRight size={17} /></Link>)}
       </div>
     </section>

@@ -7,16 +7,17 @@ export const globalConfig = {
   },
   navigation: {
     aria: "Navigation principale",
+    // Ordre du parcours recruteur : accueil → projets → compétences →
+    // certifications → profil → CV → contact. Le laboratoire et les
+    // articles restent accessibles par URL directe, hors navigation.
     items: [
       { title: "Accueil", href: "/" },
-      { title: "Profil", href: "/about" },
       { title: "Projets", href: "/projects" },
       { title: "Compétences", href: "/competences" },
       { title: "Certifications", href: "/certifications" },
-      { title: "Parcours", href: "/about#parcours" },
-      { title: "Labo", href: "/experiments" },
-      { title: "Contact", href: "/#contact" },
-      { title: "CV", href: "/cv" }
+      { title: "Profil", href: "/about" },
+      { title: "CV", href: "/cv" },
+      { title: "Contact", href: "/about#contact" }
     ]
   },
   footer: {
