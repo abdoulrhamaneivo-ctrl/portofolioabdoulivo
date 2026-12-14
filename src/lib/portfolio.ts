@@ -107,10 +107,20 @@ const FLAGSHIP_PROJECTS: PortfolioProject[] = [
   },
 ];
 
+function foldText(value: string): string {
+  return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
 function withFlagshipProjects(projects: PortfolioProject[]): PortfolioProject[] {
-  const titles = projects.map((project) => project.title.toLowerCase());
+  // Correspondance par id ou par titre sans accents : « Pédago Pilot »
+  // doit correspondre à la clé « pedago », sinon le projet phare est
+  // réinjecté publié à chaque normalisation (lecture + enregistrement),
+  // créant une copie supplémentaire à chaque sauvegarde de l'admin.
   const missing = FLAGSHIP_PROJECTS.filter(
-    (project) => !titles.some((title) => title.includes(project.id.split('-')[0])),
+    (flagship) => !projects.some(
+      (project) => project.id === flagship.id
+        || foldText(project.title).includes(foldText(flagship.id.split('-')[0])),
+    ),
   );
   return [...missing, ...projects];
 }
