@@ -80,6 +80,30 @@ function listOf<T>(value: unknown, mapper: (item: unknown) => T): T[] {
   return Array.isArray(value) ? value.slice(0, 500).filter(isRecord).map(mapper) : [];
 }
 
+// Chaque fiche doit avoir un id unique : l'administration met à jour par id,
+// donc des fiches partageant le même id (ex. copies « pedago-pilot »
+// injectées par les projets phares puis enregistrées) voyaient leur statut
+// publié/brouillon synchronisé. La première fiche garde son id, les
+// suivantes reçoivent un suffixe déterministe, sans toucher à leur statut.
+function uniqueIds<T extends { id: string }>(items: T[]): T[] {
+  const seen = new Set<string>();
+  return items.map((item, index) => {
+    const base = item.id.trim() || `fiche-${index + 1}`;
+    if (!seen.has(base)) {
+      seen.add(base);
+      return item.id === base ? item : { ...item, id: base };
+    }
+    let suffix = 2;
+    let candidate = `${base.slice(0, 90)}-${suffix}`;
+    while (seen.has(candidate)) {
+      suffix += 1;
+      candidate = `${base.slice(0, 90)}-${suffix}`;
+    }
+    seen.add(candidate);
+    return { ...item, id: candidate };
+  });
+}
+
 
 // Projets phares ajoutés s'ils ne sont pas encore dans l'administration.
 const FLAGSHIP_PROJECTS: PortfolioProject[] = [
@@ -140,16 +164,16 @@ export function normalizePortfolioData(value: unknown): PortfolioData {
 
   return {
     profile: { ...emptyPortfolio.profile, ...profile },
-    journey: listOf(saved.journey, (item) => {
+    journey: uniqueIds(listOf(saved.journey, (item) => {
       const result = textFields<PortfolioJourneyItem>(item, { id: 100, category: 40, period: 80, title: 240, organization: 240, description: 5000 });
       return { ...result, category: ['Formation', 'Expérience', 'Contribution'].includes(result.category) ? result.category as PortfolioJourneyItem['category'] : 'Formation', published: booleanValue((item as Record<string, unknown>).published) };
-    }),
-    projects: withFlagshipProjects(listOf(saved.projects, (item) => ({
+    })),
+    projects: withFlagshipProjects(uniqueIds(listOf(saved.projects, (item) => ({
       ...textFields<PortfolioProject>(item, { id: 100, title: 240, summary: 4000, problem: 8000, contribution: 8000, solution: 8000, technologies: 2000, proofUrl: 2000, link: 2000, imageUrl: 2000, videoUrl: 2000 }),
       published: booleanValue((item as Record<string, unknown>).published),
       featured: booleanValue((item as Record<string, unknown>).featured),
-    }))),
-    certificates: listOf(saved.certificates, (item) => {
+    })))),
+    certificates: uniqueIds(listOf(saved.certificates, (item) => {
       const cert = textFields<PortfolioCertificate>(item, { id: 100, title: 240, issuer: 240, date: 40, domain: 120, level: 120, type: 120, skills: 4000, verificationUrl: 2000, fileUrl: 2000 });
       return {
         ...cert,
@@ -158,19 +182,19 @@ export function normalizePortfolioData(value: unknown): PortfolioData {
         published: booleanValue((item as Record<string, unknown>).published),
         featured: booleanValue((item as Record<string, unknown>).featured),
       };
-    }),
-    skillGroups: Array.isArray(saved.skillGroups) ? listOf<PortfolioSkillGroup>(saved.skillGroups, (item) => ({
+    })),
+    skillGroups: Array.isArray(saved.skillGroups) ? uniqueIds(listOf<PortfolioSkillGroup>(saved.skillGroups, (item) => ({
       ...textFields<PortfolioSkillGroup>(item, { id: 100, title: 120, items: 3000, level: 100, summary: 2000 }),
       published: booleanValue((item as Record<string, unknown>).published),
-    })) : emptyPortfolio.skillGroups,
-    experiments: listOf(saved.experiments, (item) => ({
+    }))) : emptyPortfolio.skillGroups,
+    experiments: uniqueIds(listOf(saved.experiments, (item) => ({
       ...textFields<PortfolioExperiment>(item, { id: 100, title: 240, category: 120, description: 5000, technologies: 2000, status: 80 }),
       published: booleanValue((item as Record<string, unknown>).published),
-    })),
-    gallery: listOf(saved.gallery, (item) => ({
+    }))),
+    gallery: uniqueIds(listOf(saved.gallery, (item) => ({
       ...textFields<PortfolioGalleryItem>(item, { id: 100, imageUrl: 2000, caption: 300, occasion: 160, date: 40 }),
       published: booleanValue((item as Record<string, unknown>).published),
-    })),
+    }))),
     settings: {
       accent,
       sceneDepth: Number.isFinite(depth) ? Math.max(0, Math.min(100, depth)) : emptyPortfolio.settings.sceneDepth,
