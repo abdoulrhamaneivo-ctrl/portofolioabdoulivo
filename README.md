@@ -1,27 +1,79 @@
-# Portfolio personnel
+# Portfolio — Abdoulrhamane Ivo
 
-Portfolio Next.js en français avec un espace d’administration protégé, une bibliothèque de certificats et un CV consultable.
+Portfolio professionnel personnel présentant mon parcours, mes projets numériques, mes compétences et mes certifications.
 
-## Démarrer le site
+**Site en ligne :** https://portfolio-abdoulrhamane.vercel.app/cv  
+**GitHub :** https://github.com/abdoulrhamaneivo-ctrl
+
+## Objectif
+
+Ce portfolio centralise la présentation de mes réalisations en développement web, digitalisation des services et conception de solutions numériques. Il est conçu pour rendre les projets et les documents professionnels faciles à consulter.
+
+## Fonctionnalités
+
+- Présentation du profil et du parcours.
+- CV consultable en ligne.
+- Bibliothèque de certificats et de documents.
+- Catalogue de projets avec publication et gestion depuis un espace d’administration protégé.
+- Gestion du contenu et des fichiers envoyés.
+
+## Stack technique
+
+- Next.js et React avec TypeScript.
+- Tailwind CSS.
+- Neon Postgres pour les données en production.
+- Stockage objet pour les documents.
+- Déploiement web sur Vercel.
+
+Les versions précises des dépendances sont définies dans `package.json` et `package-lock.json`.
+
+## Lancer en local
+
+Prérequis : Node.js et npm.
 
 ```bash
+git clone https://github.com/abdoulrhamaneivo-ctrl/portofolioabdoulivo.git
+cd portofolioabdoulivo
 npm install
+cp .env.example .env.local
 npm run dev
 ```
 
-Ouvre ensuite `http://localhost:3000/admin` et connecte-toi avec l’adresse e-mail et le mot de passe définis dans `.env.local`. Le fichier `.env.example` décrit les variables attendues. Redémarre le serveur après toute modification des variables.
+Ouvrir ensuite http://localhost:3000.
 
-Pour lancer la version de production :
+Pour vérifier une version de production :
 
 ```bash
 npm run build
 npm run start
 ```
 
-L’administration permet de modifier le profil, d’ajouter et publier des projets et certificats, et d’envoyer un CV PDF. Les documents envoyés sont consultables depuis `/certifications` et `/cv` (4 Mo maximum par fichier sur Vercel).
+L’espace d’administration utilise les variables décrites dans `.env.example`. Ne partage pas les identifiants d’administration et ne commite jamais `.env.local`, des certificats privés ou des documents personnels.
 
-## Stockage et hébergement
+## Stockage et déploiement
 
-En local, le contenu et les fichiers peuvent être enregistrés dans `data/portfolio.json` et `data/uploads/`. En production, le portfolio utilise Neon Postgres pour les données et Neon Object Storage pour les fichiers. Ces ressources et les variables Vercel sont configurées hors du dépôt ; `.env.local`, `data/` et `.vercel/` sont ignorés par Git. N’ajoute jamais de secrets ou de documents personnels à un commit.
+En local, le projet peut utiliser les données et fichiers du répertoire de travail. En production, la configuration s’appuie sur Neon et le stockage objet, avec les variables configurées dans l’environnement Vercel.
 
-Vercel Hobby et Neon Free permettent de démarrer gratuitement dans leurs quotas et conditions respectifs. La formule Hobby de Vercel est réservée aux projets personnels et non commerciaux. Si tu ajoutes ensuite un usage qui ne respecte plus ces conditions ou dépasses les quotas Neon, le déploiement peut être suspendu ou nécessiter une formule payante.
+Vérifier les quotas et conditions des services d’hébergement avant tout usage commercial ou institutionnel.
+
+## Structure principale
+
+```
+src/        Application Next.js
+public/     Ressources statiques
+db/         Ressources liées aux données
+scripts/    Scripts utilitaires
+```
+
+## Auteur
+
+**Abdoulrhamane Ivo**  
+Étudiant en Digitalisation des services — EMSP  
+Langues : français et anglais.
+
+
+## Documentation complémentaire
+
+- [README de profil GitHub prêt à publier](docs/GITHUB_PROFILE_README.md)
+- [Catalogue des projets](docs/PROJECTS.md)
+- [Guide de présentation des projets et des preuves à préparer](docs/PROJECT_PRESENTATION_GUIDE.md)

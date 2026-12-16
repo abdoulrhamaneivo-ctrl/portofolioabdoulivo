@@ -53,3 +53,5 @@ next-env.d.ts
 generated/
   
 .env*
+!.env.example
+!.env.*.example
