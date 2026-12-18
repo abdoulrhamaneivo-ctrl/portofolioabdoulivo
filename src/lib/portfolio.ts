@@ -267,6 +267,9 @@ export async function readPortfolio(): Promise<PortfolioData> {
     return enrichPortfolio(normalizePortfolioData(rows[0]?.data));
   }
 
+  // Préversion sans base : contenu par défaut enrichi, pour juger le design.
+  // La production reste stricte : sans DATABASE_URL, elle échoue franchement.
+  if (process.env.VERCEL_ENV === 'preview') return enrichPortfolio(normalizePortfolioData(emptyPortfolio));
   if (process.env.VERCEL) throw new Error('DATABASE_URL doit être configuré pour utiliser le portfolio sur Vercel.');
   try {
     const raw = await readFile(dataPath, 'utf8');
