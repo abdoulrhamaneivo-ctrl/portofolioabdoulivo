@@ -8,6 +8,7 @@ import type { PortfolioCertificate, PortfolioData, PortfolioJourneyItem, Portfol
 import JourneyTimeline from '@/components/JourneyTimeline';
 import ProjectMediaFrame from '@/components/ProjectMediaFrame';
 import MomentsGallery from '@/components/MomentsGallery';
+import Hero3DScene from '@/components/Hero3DScene';
 import { safeExternalUrl } from '@/lib/urls';
 
 function list(value: string) {
@@ -62,14 +63,10 @@ function HeroScene({ data }: { data: PortfolioData }) {
     <div ref={sceneRef} className={`zip-scene${opened ? ' is-open' : ''}`} onPointerMove={tilt} onPointerLeave={resetTilt}>
       <span className="zip-scene-cross zip-scene-cross-a" aria-hidden="true">+</span><span className="zip-scene-cross zip-scene-cross-b" aria-hidden="true">+</span>
       <div className="zip-scene-grid" aria-hidden="true" />
-      <div className="zip-scene-object" aria-hidden="true" style={{ '--scene-back-z': `${-24 - data.settings.sceneDepth * .48}px`, '--scene-mid-z': `${-9 - data.settings.sceneDepth * .16}px`, '--scene-front-z': `${15 + data.settings.sceneDepth * .22}px` } as CSSProperties}>
-        <div className="zip-scene-layer zip-scene-layer-back"><span>01 / PROFIL</span><b>{initials}</b><small>IVO ABDOULRHAMANE NESTOR</small></div>
-        <div className="zip-scene-layer zip-scene-layer-mid"><span>PORTFOLIO NUMÉRIQUE</span><div className="zip-scene-photo">{data.profile.portraitUrl ? <Image src={data.profile.portraitUrl} alt="" fill sizes="(max-width: 800px) 40vw, 270px" unoptimized /> : <b>{initials}</b>}</div><i className="zip-scene-beam" /></div>
-        <div className="zip-scene-layer zip-scene-layer-front"><span>PARCOURS / SAVOIR-FAIRE</span><strong>{name}</strong><small>{data.profile.title || 'Solutions numériques & transformation digitale'}</small><div className="zip-scene-bars"><i /><i /><i /><i /><i /><i /><i /><i /></div></div>
-        <span className="zip-scene-float zip-scene-float-one">PROJETS <b>↗</b></span><span className="zip-scene-float zip-scene-float-two">SKILLS <b>✳</b></span>
-      </div>
-      <button className="zip-scene-toggle" type="button" aria-pressed={opened} onClick={() => setOpened((value) => !value)}>{opened ? 'Rassembler les couches' : 'Explorer les couches'} <ArrowUpRight size={15} /></button>
-      <span className="zip-scene-caption">INTERFACE EN MOUVEMENT · SURVOLE OU ACTIVE</span>
+      <Hero3DScene />
+      <span className="zip-scene-float zip-scene-float-one">PROJETS <b>↗</b></span><span className="zip-scene-float zip-scene-float-two">SKILLS <b>✳</b></span>
+      <button className="zip-scene-toggle" type="button" aria-pressed={opened} onClick={() => setOpened((value) => !value)}>{opened ? 'Recentrer la scène' : 'Explorer la scène 3D'} <ArrowUpRight size={15} /></button>
+      <span className="zip-scene-caption">SCÈNE 3D · SURVOLE POUR EXPLORER</span>
     </div>
     <div className="zip-scene-foot"><span>01 / LE PROFIL</span><span>Une présentation qui se découvre en profondeur</span></div>
   </div>;
@@ -94,8 +91,9 @@ export default function HomeContent({ data }: { data: PortfolioData }) {
         <p className="zip-eyebrow zip-reveal"><i /> L3 DIGITALISATION DES SERVICES <span>/</span> EMSP ABIDJAN</p>
         <h1 className="zip-reveal">{name || 'IVO ABDOULRHAMANE NESTOR'}<em>{profile.title || 'Ingénierie & solutions numériques'}</em></h1>
         <p className="zip-hero-intro zip-reveal">{profile.introduction || 'Je développe mes compétences dans le numérique, l’assistance informatique et la gestion de projets. Ici, mon parcours et mes réalisations prennent forme.'}</p>
-        <div className="zip-hero-actions zip-reveal"><Link className="zip-button zip-button-accent" href="/projects">Voir mes réalisations <ArrowRight size={16} /></Link><Link className="zip-button zip-button-outline" href="/about">Découvrir mon profil <ArrowDownRight size={16} /></Link></div>
-        <div className="zip-hero-meta zip-reveal"><span><i /> EN RECHERCHE DE STAGE · ABIDJAN</span><span>{String(projects.length).padStart(2, '0')} PROJETS · {String(skills.length).padStart(2, '0')} DOMAINES</span></div>
+        <div className="zip-hero-actions zip-reveal"><Link className="zip-button zip-button-accent" href="/projects">Voir mes réalisations <ArrowRight size={16} /></Link><Link className="zip-button zip-button-outline" href="/cv">Consulter mon CV <ArrowDownRight size={16} /></Link></div>
+        <p className="zip-hero-target zip-reveal">Cible de stage : digitalisation des processus · support applicatif · SIRH, avec Oracle HCM Cloud à apprendre en entreprise.</p>
+        <div className="zip-hero-meta zip-reveal"><span><i /> STAGE 3 MOIS · ABIDJAN · DÈS AVRIL 2027</span><span>{String(projects.length).padStart(2, '0')} PROJETS · {String(skills.length).padStart(2, '0')} DOMAINES</span></div>
       </div>
       <HeroScene data={data} />
       <span className="zip-hero-side" aria-hidden="true">THE LIVING PORTFOLIO · {name || 'IVO'}</span>
@@ -118,7 +116,7 @@ export default function HomeContent({ data }: { data: PortfolioData }) {
     <section className="zip-showcase" id="projets">
       <div className="zip-container">
         <header className="zip-section-head zip-reveal"><div><p className="zip-kicker">PROJETS <span>/</span> 01</p><h2>Des problèmes réels,<br /><em>des solutions en service.</em></h2></div><p>Chaque projet part d’une problématique concrète et montre l’impact de la solution pour ses utilisateurs.</p><Link className="zip-text-link" href="/projects">Tous les projets <ArrowUpRight size={16} /></Link></header>
-        {projects.length ? <div className="zip-project-grid">{projects.slice(0, 3).map((project, index) => <article className="zip-project-card zip-home-project-card zip-reveal" key={project.id}>
+        {projects.length ? <div className="zip-project-grid">{projects.slice(0, 3).map((project, index) => <article className="zip-project-card zip-home-project-card zip-reveal zip-tilt" key={project.id}>
           <ProjectMediaFrame title={project.title} imageUrl={project.imageUrl} videoUrl={project.videoUrl} index={index} />
           <div className="zip-project-copy"><p>{project.featured ? 'PROJET À LA UNE' : 'ÉTUDE DE CAS'} <span>{project.featured ? '✳' : String(index + 1).padStart(2, '0')}</span></p><h3><Link href={`/projects/${project.id}`}>{project.title}</Link></h3>
             {project.summary && <span className="zip-home-project-summary">{project.summary}</span>}
@@ -141,7 +139,7 @@ export default function HomeContent({ data }: { data: PortfolioData }) {
 
     <section className="zip-cert-showcase" id="certifications">
       <div className="zip-container">
-        <header className="zip-section-head zip-reveal"><div><p className="zip-kicker">CERTIFICATIONS <span>/</span> 03</p><h2>Les preuves de mon<br /><em>apprentissage.</em></h2></div><p>Organisme, date, compétences et document consultable sont affichés sur la page, pas cachés dans une fiche à ouvrir.</p><Link className="zip-text-link" href="/certifications">Parcourir les {certificates.length} certificats <ArrowUpRight size={16} /></Link></header>
+        <header className="zip-section-head zip-reveal"><div><p className="zip-kicker">CERTIFICATIONS <span>/</span> 03</p><h2>Les preuves de mon<br /><em>apprentissage.</em></h2></div><p>Organisme, date, compétences et document consultable sont affichés sur la page, pas cachés dans une fiche à ouvrir.</p><Link className="zip-text-link" href="/certifications">Parcourir les certificats <ArrowUpRight size={16} /></Link></header>
         {featuredCertificates.length ? <div className="zip-cert-grid">{featuredCertificates.map((certificate: PortfolioCertificate, index) => {
           const verification = safeExternalUrl(certificate.verificationUrl);
           return <article className="zip-cert-card zip-reveal" key={certificate.id} style={{ '--delay': `${index * 70}ms` } as CSSProperties}>
@@ -181,7 +179,7 @@ export default function HomeContent({ data }: { data: PortfolioData }) {
         {[
           { label: 'Projets', href: '/projects', count: String(projects.length).padStart(2, '0'), detail: 'Études de cas et impact' },
           { label: 'Compétences', href: '/competences', count: String(skills.length).padStart(2, '0'), detail: 'Domaines et niveaux' },
-          { label: 'Certifications', href: '/certifications', count: String(certificates.length).padStart(2, '0'), detail: 'Preuves consultables' },
+          { label: 'Certifications', href: '/certifications', count: '↗', detail: 'Preuves consultables' },
           { label: 'Profil & CV', href: '/about', count: '↗', detail: 'Parcours, puis le document' },
         ].map((tile) => <Link href={tile.href} className="zip-explore-tile zip-reveal" key={tile.href}><span>{tile.count}</span><div><h3>{tile.label}</h3><p>{tile.detail}</p></div><ArrowUpRight size={17} /></Link>)}
       </div>

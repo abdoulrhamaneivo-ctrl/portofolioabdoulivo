@@ -35,6 +35,7 @@ function database() {
 // Corrections éditoriales appliquées à l'affichage : orthographe du nom,
 // coquilles connues et textes d'attente remplacés par du contenu réel.
 const TEXT_FIXES: Array<[RegExp, string]> = [
+  [/PedoProject/g, 'PedagoPilot'],
   [/Abdoulrhmane/g, 'Abdoulrhamane'],
   [/Nesotr/g, 'Nestor'],
   [/JAVASCRYPT/g, 'JavaScript'],
@@ -125,8 +126,8 @@ const FLAGSHIP_PROJECTS: PortfolioProject[] = [
     contribution: "Cahier des charges fonctionnel et technique, conception des rôles directeur / délégué et développement de l'application.",
     solution: "L'emploi du temps PDF est analysé par IA et confirmé par un humain ; le délégué signe chaque jour et le directeur produit son bilan en un clic.",
     technologies: 'Django Next.js PostgreSQL',
-    proofUrl: 'https://github.com/abdoulrhamaneivo-ctrl/PedoProject',
-    link: 'https://github.com/abdoulrhamaneivo-ctrl/PedoProject',
+    proofUrl: 'https://github.com/abdoulrhamaneivo-ctrl/PedagoPilot',
+    link: 'https://github.com/abdoulrhamaneivo-ctrl/PedagoPilot',
     imageUrl: '', videoUrl: '', published: true, featured: true,
   },
 ];

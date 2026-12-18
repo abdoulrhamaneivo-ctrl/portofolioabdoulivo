@@ -76,12 +76,11 @@ export default function CertificationsContent({ certificates }: { certificates: 
   return <section className="cert-journey">
     <header className="cert-journey-hero">
       <p className="portfolio-page-kicker"><span /> PARCOURS DE CERTIFICATION</p>
-      <h1>{certificates.length} certificat{certificates.length > 1 ? 's' : ''}.<br /><em>Une seule histoire.</em></h1>
+      <h1>Des certificats.<br /><em>Une seule histoire.</em></h1>
       <p className="portfolio-page-lead">Ne lisez pas une liste : suivez le parcours. Cinq chapitres, du pilotage de la transformation à la communication, chacun avec ce qu’il prouve concrètement pour une entreprise.</p>
       <div className="cert-journey-stats">
-        <div><strong>{certificates.length}</strong><span>certificats vérifiés</span></div>
         <div><strong>{issuers}</strong><span>organismes</span></div>
-        <div><strong>40+</strong><span>certificats de cours en réserve</span></div>
+        <div><strong>PDF</strong><span>documents consultables</span></div>
         <div><strong>05</strong><span>chapitres</span></div>
       </div>
       <a className="cert-journey-start" href="#chapitre-transformer">Commencer le parcours <ArrowDown size={16} /></a>

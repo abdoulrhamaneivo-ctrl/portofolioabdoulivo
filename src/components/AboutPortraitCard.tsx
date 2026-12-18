@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 
-export default function AboutPortraitCard({ name, title, portraitUrl, projectCount, certificateCount }: {
+export default function AboutPortraitCard({ name, title, portraitUrl, projectCount, certificateCount: _certificateCount }: {
   name: string;
   title: string;
   portraitUrl: string;
@@ -24,11 +24,11 @@ export default function AboutPortraitCard({ name, title, portraitUrl, projectCou
   }}>
     <div className="portfolio-about-portrait">
       {portraitUrl ? <Image src={portraitUrl} alt={name ? `Portrait de ${name}` : 'Portrait du profil'} fill sizes="(max-width: 620px) 90vw, 390px" unoptimized /> : <span>{initials || '✳'}</span>}
-      <span className="portfolio-about-portrait-tag">{portraitUrl ? 'PORTRAIT' : 'PORTRAIT · NON FOURNI'}</span>
+      <span className="portfolio-about-portrait-tag">{portraitUrl ? 'PORTRAIT' : 'SIGNATURE'}</span>
     </div>
     <p>IDENTITÉ NUMÉRIQUE / 01</p>
     <h2>{name || 'Profil personnel'}</h2>
     <span>{title || 'Parcours numérique en construction'}</span>
-    <div className="portfolio-about-statline"><span><strong>{projectCount.toString().padStart(2, '0')}</strong> PROJETS</span><span><strong>{certificateCount.toString().padStart(2, '0')}</strong> PREUVES</span></div>
+    <div className="portfolio-about-statline"><span><strong>{projectCount.toString().padStart(2, '0')}</strong> PROJETS</span><span><strong>↗</strong> PREUVES</span></div>
   </aside>;
 }

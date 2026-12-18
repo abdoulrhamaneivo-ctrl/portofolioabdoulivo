@@ -64,6 +64,26 @@ export default function ScrollMotionRuntime() {
         progressRef.current?.style.setProperty('transform', `scaleX(${range > 0 ? Math.min(1, window.scrollY / range) : 0})`);
       });
     };
+    const tiltCards = Array.from(document.querySelectorAll<HTMLElement>('.zip-tilt'));
+    const onTilt = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' || reducedMotion) return;
+      const card = event.currentTarget as HTMLElement;
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      card.style.setProperty('--tilt-x', `${-y * 5}deg`);
+      card.style.setProperty('--tilt-y', `${x * 7}deg`);
+    };
+    const offTilt = (event: PointerEvent) => {
+      const card = event.currentTarget as HTMLElement;
+      card.style.setProperty('--tilt-x', '0deg');
+      card.style.setProperty('--tilt-y', '0deg');
+    };
+    tiltCards.forEach((card) => {
+      card.addEventListener('pointermove', onTilt);
+      card.addEventListener('pointerleave', offTilt);
+    });
+
     updateProgress();
     window.addEventListener('scroll', updateProgress, { passive: true });
     window.addEventListener('resize', updateProgress, { passive: true });
@@ -75,6 +95,10 @@ export default function ScrollMotionRuntime() {
       root.classList.remove('zip-motion-ready');
       window.removeEventListener('scroll', updateProgress);
       window.removeEventListener('resize', updateProgress);
+      tiltCards.forEach((card) => {
+        card.removeEventListener('pointermove', onTilt);
+        card.removeEventListener('pointerleave', offTilt);
+      });
     };
   }, []);
 
